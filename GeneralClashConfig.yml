@@ -29,6 +29,11 @@ dns:
   fake-ip-range: 198.18.0.1/16
   use-hosts: false
   default-nameserver: [223.5.5.5, 119.29.29.29]
-  proxy-server-nameserver: [https://223.5.5.5/dns-query, https://120.53.53.53/dns-query, 223.5.5.5, 119.29.29.29]
-  nameserver: [https://223.5.5.5/dns-query, https://120.53.53.53/dns-query]
-  fake-ip-filter: ["+.ubejiasu.top", "+.jishuyun.top", "+.lan", "+.local", "+.msftconnecttest.com", "+.msftncsi.com", "time.*.com", "ntp.*.com"]
+  proxy-server-nameserver:
+   - https://223.5.5.5/dns-query
+   - https://120.53.53.53/dns-query
+  nameserver:
+   - https://223.5.5.5/dns-query
+   - https://120.53.53.53/dns-query
+  # 仅保留必要的局域网/系统探测域名；不要把所有机场节点域全量通配进去
+  fake-ip-filter: [+.lan, +.local, +.msftconnecttest.com, +.msftncsi.com, time.*.com, ntp.*.com]
